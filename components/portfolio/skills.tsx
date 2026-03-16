@@ -1,6 +1,66 @@
 "use client";
 
 import { Brain, Globe, Code, Wrench } from "lucide-react";
+import { 
+  SiTensorflow, 
+  SiKeras, 
+  SiPytorch, 
+  SiScikitlearn, 
+  SiOpencv, 
+  SiHuggingface,
+  SiOpenai,
+  SiReact,
+  SiNodedotjs,
+  SiExpress,
+  SiFlask,
+  SiHtml5,
+  SiMui,
+  SiBootstrap,
+  SiPython,
+  SiJavascript,
+  SiDocker,
+  SiVercel,
+  SiMongodb,
+  SiGit,
+  SiJupyter,
+  SiGooglecolab,
+  SiPostman,
+} from "react-icons/si";
+import { FaJava, FaDatabase } from "react-icons/fa";
+import { TbApi, TbBrandCpp } from "react-icons/tb";
+import type { IconType } from "react-icons";
+
+// Skill icon mapping
+const skillIcons: Record<string, IconType> = {
+  "TensorFlow": SiTensorflow,
+  "Keras": SiKeras,
+  "PyTorch": SiPytorch,
+  "Scikit-learn": SiScikitlearn,
+  "OpenCV": SiOpencv,
+  "Hugging Face": SiHuggingface,
+  "NLTK": SiPython,
+  "OpenAI API": SiOpenai,
+  "React.js": SiReact,
+  "Node.js": SiNodedotjs,
+  "Express": SiExpress,
+  "Flask": SiFlask,
+  "REST APIs": TbApi,
+  "HTML5/CSS3": SiHtml5,
+  "Material UI": SiMui,
+  "Bootstrap": SiBootstrap,
+  "Python": SiPython,
+  "JavaScript": SiJavascript,
+  "Java": FaJava,
+  "C": TbBrandCpp,
+  "SQL": FaDatabase,
+  "Docker": SiDocker,
+  "Vercel": SiVercel,
+  "MongoDB": SiMongodb,
+  "Git/GitHub": SiGit,
+  "Jupyter": SiJupyter,
+  "Google Colab": SiGooglecolab,
+  "Postman": SiPostman,
+};
 
 const skillCategories = [
   {
@@ -81,14 +141,18 @@ export function Skills() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-4 py-2 text-sm rounded-full bg-muted text-charcoal hover:bg-gold/10 hover:text-navy transition-colors cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {category.skills.map((skill) => {
+                  const SkillIcon = skillIcons[skill];
+                  return (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center gap-2 px-4 py-2 text-sm rounded-full bg-muted text-charcoal hover:bg-gold/10 hover:text-navy transition-colors cursor-default"
+                    >
+                      {SkillIcon && <SkillIcon className="w-4 h-4" />}
+                      {skill}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}
