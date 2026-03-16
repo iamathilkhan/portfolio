@@ -13,17 +13,17 @@ export function Hero() {
         <p className="text-olive tracking-[0.3em] uppercase text-sm mb-4 animate-fade-in-up">
           Welcome
         </p>
-        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-semibold text-navy mb-6 leading-tight animate-fade-in-up stagger-1 text-balance">
+        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-semibold text-navy mb-6 leading-tight animate-fade-in-up text-balance" style={{ animationDelay: '0.1s' }}>
           Ahamed Athil Khan
         </h1>
-        <p className="text-xl md:text-2xl text-olive font-light mb-4 animate-fade-in-up stagger-2">
+        <p className="text-xl md:text-2xl text-olive font-light mb-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           Machine Learning Engineer · Full-Stack Developer
         </p>
-        <p className="text-lg md:text-xl text-gold font-medium tracking-wide mb-12 animate-fade-in-up stagger-3">
+        <p className="text-lg md:text-xl text-gold font-medium tracking-wide mb-12 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
           Building Production-Grade AI Systems
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-in-up stagger-4">
+        <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <Button
             asChild
             className="bg-navy text-cream hover:bg-charcoal transition-all duration-300 px-8 py-6 text-base rounded-full"

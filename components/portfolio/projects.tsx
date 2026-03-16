@@ -1,7 +1,5 @@
 "use client";
 
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -73,8 +71,6 @@ const projects = [
 ];
 
 export function Projects() {
-  const { ref, isInView } = useInView({ threshold: 0.1 });
-
   return (
     <section id="projects" className="py-24 px-6 bg-muted/50">
       <div className="container mx-auto max-w-6xl">
@@ -88,17 +84,12 @@ export function Projects() {
           </p>
         </div>
 
-        <div ref={ref} className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <div
               key={project.title}
-              className={cn(
-                "bg-card rounded-xl overflow-hidden border border-border/50 hover:border-gold/30 hover:shadow-lg transition-all duration-500 group",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              )}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              className="bg-card rounded-xl overflow-hidden border border-border/50 hover:border-gold/30 hover:shadow-lg transition-all duration-500 group animate-fade-in-up"
+              style={{ animationDelay: `${index * 150}ms` }}
             >
               <div className="p-8">
                 <div className="flex items-start justify-between mb-4">

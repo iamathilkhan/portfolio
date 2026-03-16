@@ -37,11 +37,11 @@
   --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
   --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
   --font-mono: 'Geist Mono', monospace;
-  --color-cream: var(--cream);
-  --color-navy: var(--navy);
-  --color-olive: var(--olive);
-  --color-gold: var(--gold);
-  --color-charcoal: var(--charcoal);
+  --color-cream: #F5F3EE;
+  --color-navy: #1E2A38;
+  --color-olive: #6B705C;
+  --color-gold: #C2A878;
+  --color-charcoal: #2E2E2E;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -101,22 +101,16 @@ html {
 
 /* Section fade-in animation */
 @keyframes fadeInUp {
-  from {
+  0% {
     opacity: 0;
     transform: translateY(20px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+  animation: fadeInUp 0.6s ease-out both;
 }
-
-/* Stagger animation delays */
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }

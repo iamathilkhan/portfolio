@@ -1,7 +1,5 @@
 "use client";
 
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { Mail, Github, Linkedin, MapPin, Calendar, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -27,8 +25,6 @@ const contactLinks = [
 ];
 
 export function Contact() {
-  const { ref, isInView } = useInView({ threshold: 0.2 });
-
   return (
     <section id="contact" className="py-24 px-6 bg-muted/50">
       <div className="container mx-auto max-w-4xl">
@@ -43,13 +39,7 @@ export function Contact() {
           </p>
         </div>
 
-        <div
-          ref={ref}
-          className={cn(
-            "bg-card rounded-xl p-8 md:p-12 border border-border/50 transition-all duration-700",
-            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-        >
+        <div className="bg-card rounded-xl p-8 md:p-12 border border-border/50 transition-all duration-700 animate-fade-in-up">
           <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Links */}
             <div className="space-y-6">

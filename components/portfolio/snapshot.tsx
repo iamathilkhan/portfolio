@@ -1,7 +1,5 @@
 "use client";
 
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { Layers, Zap, TrendingUp, Server } from "lucide-react";
 
 const stats = [
@@ -32,8 +30,6 @@ const stats = [
 ];
 
 export function Snapshot() {
-  const { ref, isInView } = useInView({ threshold: 0.2 });
-
   return (
     <section id="snapshot" className="py-24 px-6 bg-muted/50">
       <div className="container mx-auto max-w-6xl">
@@ -44,20 +40,12 @@ export function Snapshot() {
           <div className="w-16 h-0.5 bg-gold mx-auto" />
         </div>
 
-        <div
-          ref={ref}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={cn(
-                "bg-card rounded-xl p-8 text-center shadow-sm hover:shadow-md transition-all duration-500 border border-border/50 hover:border-gold/30 group",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              )}
-              style={{ transitionDelay: `${index * 100}ms` }}
+              className="bg-card rounded-xl p-8 text-center shadow-sm hover:shadow-md transition-all duration-500 border border-border/50 hover:border-gold/30 group animate-fade-in-up"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-navy/5 text-navy mb-5 group-hover:bg-gold/10 group-hover:text-gold transition-colors">
                 <stat.icon size={28} strokeWidth={1.5} />

@@ -1,7 +1,5 @@
 "use client";
 
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { Brain, Globe, Code, Wrench } from "lucide-react";
 
 const skillCategories = [
@@ -54,8 +52,6 @@ const skillCategories = [
 ];
 
 export function Skills() {
-  const { ref, isInView } = useInView({ threshold: 0.1 });
-
   return (
     <section id="skills" className="py-24 px-6">
       <div className="container mx-auto max-w-6xl">
@@ -66,17 +62,12 @@ export function Skills() {
           <div className="w-16 h-0.5 bg-gold mx-auto" />
         </div>
 
-        <div ref={ref} className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {skillCategories.map((category, index) => (
             <div
               key={category.title}
-              className={cn(
-                "bg-card rounded-xl p-8 border border-border/50 hover:border-gold/30 hover:shadow-sm transition-all duration-500",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              )}
-              style={{ transitionDelay: `${index * 100}ms` }}
+              className="bg-card rounded-xl p-8 border border-border/50 hover:border-gold/30 hover:shadow-sm transition-all duration-500 animate-fade-in-up"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 rounded-full bg-navy/5 flex items-center justify-center">
@@ -104,13 +95,7 @@ export function Skills() {
         </div>
 
         {/* Core Competencies */}
-        <div
-          className={cn(
-            "mt-12 text-center transition-all duration-700",
-            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-          style={{ transitionDelay: "400ms" }}
-        >
+        <div className="mt-12 text-center">
           <h3 className="font-serif text-xl text-navy mb-6">
             Core Competencies
           </h3>

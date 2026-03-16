@@ -1,12 +1,8 @@
 "use client";
 
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { Briefcase, MapPin, Calendar, TrendingUp, Check } from "lucide-react";
 
 export function Experience() {
-  const { ref, isInView } = useInView({ threshold: 0.2 });
-
   return (
     <section id="experience" className="py-24 px-6 bg-muted/50">
       <div className="container mx-auto max-w-4xl">
@@ -17,13 +13,7 @@ export function Experience() {
           <div className="w-16 h-0.5 bg-gold mx-auto" />
         </div>
 
-        <div
-          ref={ref}
-          className={cn(
-            "bg-card rounded-xl p-8 md:p-10 border border-border/50 hover:shadow-lg transition-all duration-500",
-            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-        >
+        <div className="bg-card rounded-xl p-8 md:p-10 border border-border/50 hover:shadow-lg transition-all duration-500 animate-fade-in-up">
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2 mb-2">

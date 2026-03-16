@@ -1,7 +1,5 @@
 "use client";
 
-import { useInView } from "@/hooks/use-in-view";
-import { cn } from "@/lib/utils";
 import { Trophy, GitBranch, BookOpen } from "lucide-react";
 
 const achievements = [
@@ -30,8 +28,6 @@ const achievements = [
 ];
 
 export function Achievements() {
-  const { ref, isInView } = useInView({ threshold: 0.2 });
-
   return (
     <section id="achievements" className="py-24 px-6">
       <div className="container mx-auto max-w-5xl">
@@ -42,17 +38,12 @@ export function Achievements() {
           <div className="w-16 h-0.5 bg-gold mx-auto" />
         </div>
 
-        <div ref={ref} className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {achievements.map((achievement, index) => (
             <div
               key={achievement.title}
-              className={cn(
-                "bg-card rounded-xl p-8 border border-border/50 hover:border-gold/30 hover:shadow-md transition-all duration-500 text-center group",
-                isInView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-              )}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              className="bg-card rounded-xl p-8 border border-border/50 hover:border-gold/30 hover:shadow-md transition-all duration-500 text-center group animate-fade-in-up"
+              style={{ animationDelay: `${index * 150}ms` }}
             >
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-navy/5 text-navy mb-6 group-hover:bg-gold/10 group-hover:text-gold transition-colors">
                 <achievement.icon size={32} strokeWidth={1.5} />
